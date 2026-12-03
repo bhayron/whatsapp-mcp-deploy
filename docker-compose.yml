@@ -70,7 +70,7 @@ services:
  configs:
    nginx_conf:
      content: |
-+      map_hash_bucket_size 128;
+       map_hash_bucket_size 128;
        map $$http_authorization $$wa1_ok { default 0; "Bearer ${WA1_TOKEN}" 1; }
        map $$http_authorization $$wa2_ok { default 0; "Bearer ${WA2_TOKEN}" 1; }
 
