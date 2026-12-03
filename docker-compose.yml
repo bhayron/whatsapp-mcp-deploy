@@ -67,11 +67,12 @@ services:
         target: /etc/nginx/conf.d/default.conf
     networks: [default, dokploy-network]
 
-configs:
-  nginx_conf:
-    content: |
-      map $$http_authorization $$wa1_ok { default 0; "Bearer ${WA1_TOKEN}" 1; }
-      map $$http_authorization $$wa2_ok { default 0; "Bearer ${WA2_TOKEN}" 1; }
+ configs:
+   nginx_conf:
+     content: |
++      map_hash_bucket_size 128;
+       map $$http_authorization $$wa1_ok { default 0; "Bearer ${WA1_TOKEN}" 1; }
+       map $$http_authorization $$wa2_ok { default 0; "Bearer ${WA2_TOKEN}" 1; }
 
       server {
         listen 80;
